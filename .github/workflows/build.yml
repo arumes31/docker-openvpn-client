@@ -79,8 +79,10 @@ jobs:
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Always rebuild from a freshly pulled base so `apk upgrade` picks up
+          # security fixes and the pushed image matches what CI scanned.
+          pull: true
+          no-cache: true
 
   release:
     needs: build-and-push
