@@ -79,8 +79,11 @@ jobs:
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Always rebuild from a freshly pulled base so `apk upgrade` picks up
+          # current security fixes; a cached layer could publish packages older
+          # than the uncached build the quality job scanned.
+          pull: true
+          no-cache: true
 
   release:
     needs: build-and-push
