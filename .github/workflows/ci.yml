@@ -3,9 +3,9 @@ name: CI
 on:
   workflow_call:
   # No push trigger: "Build and Push to GHCR" runs this workflow as its quality
-  # gate on every push to master, so a direct push run would repeat it.
+  # gate on every push to the release branch, so a direct push run would repeat it.
   pull_request:
-    branches: [master]
+    branches: [master, main]
     paths-ignore:
       - '**/*.md'
       - 'docs/**'
@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  # Never cancel the publish gate on master; only superseded PR runs.
+  # Never cancel the publish gate on the release branch; only superseded PR runs.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
