@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - main
     tags:
       - 'v*'
     # Path filters are not evaluated for tag pushes, so releases always build.

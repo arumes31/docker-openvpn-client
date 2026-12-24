@@ -4,14 +4,14 @@ on:
   # Only the GitHub Actions language is analysed, so only workflow changes
   # can change the result; the weekly schedule rescans everything.
   push:
-    branches: [ "master" ]
+    branches: [master, main]
     paths:
       - '.github/workflows/**'
       - '.github/actions/**'
       - '**/action.yml'
       - '**/action.yaml'
   pull_request:
-    branches: [ "master" ]
+    branches: [master, main]
     paths:
       - '.github/workflows/**'
       - '.github/actions/**'
